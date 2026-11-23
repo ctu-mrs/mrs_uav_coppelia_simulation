@@ -1,9 +1,10 @@
-uav_mass: 2.0
+# matches the model in coppelia_resources/world.ttt and controller.lua
+uav_mass: 0.52
 
 motor_params:
   n_motors: 4
-  a: 0.28980
-  b: -0.17647
+  a: 0.45175 # = 1/sqrt(force_constant * rpm_max^2), controller.lua: F = force_constant * (throttle * rpm_max)^2
+  b: 0.0
 
 # these model parameters can be used when
 # - 'attitude rate', and/or
@@ -13,13 +14,13 @@ model_params:
 
   enabled: true
 
-  arm_length: 0.25 # [m]
+  arm_length: 0.13 # [m]
   body_height: 0.1 # [m]
 
   propulsion:
 
     # force [N] = force_constant * rpm^2
-    force_constant: 0.00000027087
+    force_constant: 0.0000049
 
     # torque [Nm] = torque_constant * force [N]
     torque_constant: 0.07
@@ -46,8 +47,8 @@ model_params:
     # inertia_matrix: []
 
     rpm:
-      min: 1170 # [revolutions/minute]
-      max: 7800 # [revolutions/minute]
+      min: 0 # [revolutions/minute]
+      max: 1000 # [revolutions/minute]
 
 mrs_uav_managers:
 
