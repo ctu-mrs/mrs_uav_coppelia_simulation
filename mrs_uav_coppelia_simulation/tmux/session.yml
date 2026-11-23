@@ -20,7 +20,7 @@ windows:
   - sim:
       layout: tiled
       panes:
-        - /opt/coppelia-sim-edu/coppeliaSim.sh -f $(ros2 pkg prefix --share mrs_uav_coppelia_simulation)/coppelia_resources/world.ttt
+        - /opt/coppelia-sim-edu/coppeliaSim.sh -s0 -f $(ros2 pkg prefix --share mrs_uav_coppelia_simulation)/coppelia_resources/world.ttt
   - hw_api:
       layout: tiled
       panes:
